@@ -1,0 +1,967 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+body{
+    font-family: "Poppins", sans-serif;
+    background-color: #f8f9fa;
+}
+/* Sticky Footer */
+
+html{
+    height: 100%;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container{
+    flex: 1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background: #fff !important;
+    height: 5rem;
+    padding: 0 3rem;
+    border-bottom: 1px solid #ebebeb;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* Brand */
+
+.navbar-brand{
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    text-decoration: none;
+}
+
+.navbar-brand i{
+    font-size: 2rem;
+    color: #FF385C;
+    transition: all .3s ease;
+}
+
+.navbar-brand span{
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+
+.navbar-brand:hover i{
+    transform: rotate(-10deg) scale(1.08);
+}
+
+.navbar-brand:hover span{
+    color: #FF385C;
+}
+
+/* Navigation */
+
+.navbar-nav{
+    margin-left: 2rem;
+    gap: .6rem;
+}
+
+.nav-link{
+    color: #444 !important;
+    font-size: .95rem;
+    font-weight: 500;
+    padding: .6rem 1rem !important;
+    border-radius: 999px;
+    transition: all .3s ease;
+}
+
+.nav-link:hover{
+    background: #FFF1F2;
+    color: #FF385C !important;
+}
+
+.nav-link.active{
+    background: #FF385C;
+    color: white !important;
+}
+
+/* Toggler */
+
+.navbar-toggler{
+    border: none;
+}
+
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .navbar{
+        height: auto;
+        padding: 1rem;
+    }
+
+    .navbar-collapse{
+        margin-top: 1rem;
+        background: #fff;
+        border-radius: 15px;
+        padding: 1rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .navbar-nav{
+        margin-left: 0;
+        gap: .5rem;
+    }
+
+    .nav-link{
+        text-align: center;
+    }
+
+    .navbar-brand span{
+        font-size: 1.2rem;
+    }
+}
+
+/* ================= Premium Footer ================= */
+
+footer{
+    margin-top: 5rem;
+}
+
+.f-info{
+    background: #ffffff;
+    border-top: 1px solid #e9e9e9;
+    padding: 2rem 6rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.f-info-socials{
+    display: flex;
+    gap: 1.2rem;
+}
+
+.f-info-socials i{
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #f7f7f7;
+
+    font-size: 1.2rem;
+    color: #222;
+
+    transition: all .3s ease;
+}
+
+.f-info-socials i:hover{
+    background: #FF385C;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,56,92,.35);
+}
+
+.f-info-links{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.f-info-links a{
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.f-info-links a:hover{
+    color: #FF385C;
+}
+
+@media(max-width:768px){
+
+    .f-info{
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+}
+
+/* ================= LISTING CARDS ================= */
+
+.listing-card{
+    border: none !important;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    transition: all .35s ease;
+    margin-bottom: 1.5rem;
+}
+
+.listing-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.card-img-top{
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform .4s ease;
+}
+
+.listing-card:hover .card-img-top{
+    transform: scale(1.05);
+}
+
+.card-body{
+    padding: 0.9rem 0.2rem !important;
+}
+
+.card-title{
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: .35rem;
+}
+
+/* Listing Card Price */
+
+.listing-price{
+    font-size: 1rem;
+    margin: 0;
+}
+
+.listing-price span:first-child{
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.per-night{
+    color: #777;
+    font-size: .95rem;
+    font-weight: 400;
+}
+.listing-link{
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* ================= NEW LISTING FORM ================= */
+
+.listing-form{
+    max-width:700px;
+    margin:3rem auto;
+    background:#fff;
+    padding:2.5rem;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.form-heading{
+    text-align:center;
+    font-size:2rem;
+    font-weight:700;
+    color:#222;
+    margin-bottom:.3rem;
+}
+
+.form-subheading{
+    text-align:center;
+    color:#777;
+    margin-bottom:2rem;
+}
+
+.form-label{
+    font-weight:600;
+    color:#333;
+    margin-bottom:.5rem;
+}
+
+.form-control{
+    border-radius:12px !important;
+    border:1px solid #ddd !important;
+    padding:.85rem 1rem !important;
+    transition:.3s;
+    box-shadow:none !important;
+}
+
+.form-control:focus{
+    border-color:#FF385C !important;
+    box-shadow:0 0 0 .2rem rgba(255,56,92,.15) !important;
+}
+
+.description-box{
+    min-height:160px;
+    resize:vertical;
+}
+
+.add-btn{
+    width:100%;
+    background:#FF385C !important;
+    color:#fff !important;
+    border:none !important;
+    border-radius:12px !important;
+    padding:.9rem;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#E31C5F !important;
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(255,56,92,.35);
+}
+
+.add-btn:active{
+    transform:scale(.98);
+}
+
+@media(max-width:768px){
+
+    .listing-form{
+        margin:1.5rem;
+        padding:1.5rem;
+    }
+
+    .form-heading{
+        font-size:1.6rem;
+    }
+}
+
+/* ================= EDIT BUTTON ================= */
+
+.edit-btn{
+    width:100%;
+    background:#FF385C !important;
+    color:white !important;
+    border:none !important;
+    border-radius:12px !important;
+    padding:.9rem;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+.edit-btn:hover{
+    background:#E31C5F !important;
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(255,56,92,.35);
+}
+
+.edit-btn:active{
+    transform:scale(.98);
+}
+
+/* ================= SHOW PAGE ================= */
+
+.show-page{
+    max-width: 1100px;
+    margin: 3rem auto;
+}
+
+.listing-title{
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 1.8rem;
+    letter-spacing: .3px;
+}
+
+.listing-card-show{
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+/* Image */
+
+.listing-image{
+    width: 100%;
+    overflow: hidden;
+}
+
+.listing-image img{
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.listing-image:hover img{
+    transform: scale(1.03);
+}
+
+/* Details */
+
+.listing-details{
+    padding: 2rem;
+}
+
+/* Price */
+
+.price-box{
+    margin-bottom: 1.5rem;
+}
+
+.price{
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FF385C;
+}
+
+.night{
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Location */
+
+.location-box{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.location-item{
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: #f8f8f8;
+    padding: .8rem 1.2rem;
+    border-radius: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+.location-item i{
+    color: #FF385C;
+    font-size: 1rem;
+}
+
+/* Description */
+
+.description-box-show{
+    background: #fafafa;
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.description-box-show h4{
+    margin-bottom: 1rem;
+    color: #222;
+    font-weight: 600;
+}
+
+.description-box-show p{
+    color: #555;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* Buttons */
+
+.action-buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.action-buttons a,
+.action-buttons form{
+    flex: 1;
+}
+
+.delete-form{
+    margin: 0;
+}
+
+.edit-btn-show,
+.delete-btn-show{
+
+    width: 100%;
+    height: 55px;
+
+    border-radius: 14px !important;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition: .3s;
+
+    border: none;
+}
+
+/* Edit */
+
+.edit-btn-show{
+    background: #FF385C !important;
+    color: white !important;
+}
+
+.edit-btn-show:hover{
+    background: #E31C5F !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,56,92,.35);
+}
+
+/* Delete */
+
+.delete-btn-show{
+    background: #222 !important;
+    color: white !important;
+}
+
+.delete-btn-show:hover{
+    background: #000 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .listing-title{
+        font-size: 1.7rem;
+    }
+
+    .listing-image img{
+        height: 300px;
+    }
+
+    .listing-details{
+        padding: 1.3rem;
+    }
+
+    .price{
+        font-size: 1.6rem;
+    }
+
+    .action-buttons{
+        flex-direction: column;
+    }
+
+    .location-box{
+        flex-direction: column;
+    }
+}
+
+
+/* ================= ERROR PAGE ================= */
+
+.error-page{
+    min-height:70vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.error-card{
+
+    max-width:650px;
+    width:100%;
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:3rem;
+
+    text-align:center;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+}
+
+.error-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#FFF1F2;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:1.5rem;
+}
+
+.error-icon i{
+    font-size:2.6rem;
+    color:#FF385C;
+}
+
+.error-code{
+
+    font-size:4rem;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:.4rem;
+}
+
+.error-title{
+
+    font-weight:600;
+
+    margin-bottom:1rem;
+
+    color:#333;
+}
+
+.error-message{
+
+    color:#666;
+
+    font-size:1.05rem;
+
+    line-height:1.8;
+
+    margin-bottom:2rem;
+}
+
+.error-home-btn{
+
+    background:#FF385C !important;
+
+    color:white !important;
+
+    border:none !important;
+
+    border-radius:12px !important;
+
+    padding:.9rem 2rem;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.error-home-btn:hover{
+
+    background:#E31C5F !important;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 30px rgba(255,56,92,.35);
+}
+
+@media(max-width:768px){
+
+    .error-card{
+
+        margin:1rem;
+
+        padding:2rem;
+    }
+
+    .error-code{
+
+        font-size:3rem;
+    }
+}
+
+/* ===================================================
+                REVIEWS SECTION
+=================================================== */
+
+.reviews-section{
+    margin-top:4rem;
+}
+
+.review-heading{
+    font-size:2rem;
+    font-weight:700;
+    color:#222;
+    margin-bottom:2rem;
+}
+
+.review-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:1.5rem;
+}
+
+.review-card{
+    background:#fff;
+    border-radius:18px;
+    padding:1.5rem;
+    border:1px solid #ececec;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.review-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 14px 35px rgba(0,0,0,.12);
+}
+
+.review-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:1rem;
+    gap:1rem;
+}
+
+.review-stars{
+    display:flex;
+    gap:.25rem;
+}
+
+.review-stars i{
+    color:#FFD43B;
+    font-size:1.1rem;
+}
+
+.review-text{
+    color:#555;
+    line-height:1.8;
+    margin:0;
+    font-size:.97rem;
+}
+
+.no-review{
+    background:#fff;
+    border:1px dashed #ddd;
+    border-radius:16px;
+    padding:2rem;
+    text-align:center;
+    color:#777;
+    font-size:1rem;
+}
+
+/* ===================================================
+                REVIEW FORM
+=================================================== */
+
+.review-form-card{
+
+    margin-top:4rem;
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:2rem;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.review-form-card h3{
+
+    font-size:1.8rem;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:1.5rem;
+}
+
+/* ===================================================
+                STAR RATING
+=================================================== */
+
+.star-rating{
+
+    display:flex;
+
+    flex-direction:row-reverse;
+
+    justify-content:flex-end;
+
+    margin-bottom:2rem;
+}
+
+.star-rating input{
+
+    display:none;
+}
+
+.star-rating label{
+
+    cursor:pointer;
+
+    margin-right:.3rem;
+
+    transition:.25s;
+}
+
+.star-rating label i{
+
+    font-size:2rem;
+
+    color:#d9d9d9;
+
+    transition:.25s;
+}
+
+/* Hover */
+
+.star-rating label:hover i,
+.star-rating label:hover ~ label i{
+
+    color:#FFD43B;
+
+    transform:scale(1.15);
+}
+
+/* Selected */
+
+.star-rating input:checked ~ label i{
+
+    color:#FFD43B;
+}
+
+/* ===================================================
+                SUBMIT BUTTON
+=================================================== */
+
+.submit-review-btn{
+
+    width:100%;
+
+    height:55px;
+
+    border:none !important;
+
+    border-radius:14px !important;
+
+    background:#FF385C !important;
+
+    color:#fff !important;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.submit-review-btn:hover{
+
+    background:#E31C5F !important;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 30px rgba(255,56,92,.35);
+}
+
+.submit-review-btn:active{
+
+    transform:scale(.98);
+}
+
+/* ===================================================
+                MOBILE
+=================================================== */
+
+@media(max-width:768px){
+
+    .review-list{
+
+        grid-template-columns:1fr;
+    }
+
+    .review-form-card{
+
+        padding:1.4rem;
+    }
+
+    .review-heading{
+
+        font-size:1.6rem;
+    }
+
+    .star-rating label i{
+
+        font-size:1.8rem;
+    }
+
+}
+/* ==========================================
+            DELETE REVIEW BUTTON
+========================================== */
+
+.delete-review-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+    outline:none;
+
+    border-radius:50%;
+
+    background:#FFF1F2;
+
+    color:#FF385C;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:all .3s ease;
+
+    box-shadow:0 4px 12px rgba(255,56,92,.12);
+}
+
+.delete-review-btn i{
+
+    font-size:.95rem;
+}
+
+.delete-review-btn:hover{
+
+    background:#FF385C;
+
+    color:#fff;
+
+    transform:translateY(-2px) scale(1.08);
+
+    box-shadow:0 12px 25px rgba(255,56,92,.35);
+}
+
+.delete-review-btn:active{
+
+    transform:scale(.95);
+}
