@@ -5,6 +5,7 @@ const Review =require("../models/reviews.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema,reviewSchema} = require("../schema.js");
+const {isLoggedIn,isReviewAuthor} = require("../middleware.js");
 
 
 
@@ -23,9 +24,10 @@ const validateReview = (req, res, next) => {
 
 // Review ROute
 // create Review Path
-router.post("/",validateReview,async(req,res)=>{
+router.post("/",isLoggedIn,validateReview,async(req,res)=>{
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
+    newReview.author=req.user._id;  
 
     listing.reviews.push(newReview);
 
@@ -37,7 +39,7 @@ router.post("/",validateReview,async(req,res)=>{
     res.redirect(`/listings/${listing._id}`);
 });
 
-router.delete("/:reviewid",wrapAsync(async(req,res)=>{
+router.delete("/:reviewid",isLoggedIn,isReviewAuthor,wrapAsync(async(req,res)=>{
     let {id,reviewid}=req.params;
     await Review.findByIdAndDelete(reviewid);
     await Listing.findByIdAndUpdate(id,{$pull:{reviews:reviewid}});

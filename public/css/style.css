@@ -735,9 +735,29 @@ footer{
 .review-top{
     display:flex;
     justify-content:space-between;
-    align-items:center;
+    align-items:flex-start;
     margin-bottom:1rem;
     gap:1rem;
+}
+.review-user{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.review-author{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:15px;
+    font-weight:600;
+    color:#222;
+}
+
+.review-author i{
+    color:#FF385C;
+    font-size: 1.05rem;
 }
 
 .review-stars{
@@ -965,3 +985,171 @@ footer{
 
     transform:scale(.95);
 }
+
+
+
+/* =========================
+   PROFILE NAVIGATION
+========================= */
+
+.profile-nav {
+    margin-left: 10px;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px !important;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+}
+
+.profile-trigger:hover {
+    background: #f5f5f5;
+}
+
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #222;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
+}
+
+.profile-arrow {
+    font-size: 11px;
+    margin-left: 2px;
+    transition: transform 0.2s ease;
+}
+
+.profile-trigger[aria-expanded="true"] .profile-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.profile-menu {
+    width: 280px;
+    padding: 8px;
+
+    margin-top: 10px !important;
+
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12);
+
+    background: #ffffff;
+}
+
+
+/* =========================
+   PROFILE HEADER
+========================= */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 10px;
+}
+
+.profile-avatar-large {
+    width: 48px;
+    height: 48px;
+
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info h6 {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #222;
+}
+
+.profile-info p {
+    margin: 4px 0 0;
+
+    font-size: 12px;
+    color: #777;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    max-width: 190px;
+}
+
+
+/* =========================
+   MENU ITEMS
+========================= */
+
+.profile-item {
+    display: flex !important;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 12px !important;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    color: #333;
+
+    transition: all 0.15s ease;
+}
+
+.profile-item i {
+    width: 18px;
+
+    text-align: center;
+
+    font-size: 15px;
+}
+
+.profile-item:hover {
+    background: #f6f6f6;
+    color: #111;
+}
+
+.logout-item {
+    color: #d33;
+}
+
+.logout-item:hover {
+    background: #fff1f1;
+    color: #d33;
+}
+

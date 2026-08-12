@@ -14,6 +14,90 @@
         <a class="nav-link" href="/listings/new">Add new listings</a>
         
       </div>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+       
+<% if (currentUser) { %>
+
+<li class="nav-item dropdown profile-nav">
+
+    <a
+        class="nav-link profile-trigger"
+        href="#"
+        role="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+    >
+        <span class="profile-avatar">
+            <%= currentUser.username.charAt(0).toUpperCase() %>
+        </span>
+
+        <span class="profile-name">
+            <%= currentUser.username %>
+        </span>
+
+        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end profile-menu">
+
+        <li class="profile-header">
+            <div class="profile-avatar profile-avatar-large">
+                <%= currentUser.username.charAt(0).toUpperCase() %>
+            </div>
+
+            <div class="profile-info">
+                <h6><%= currentUser.username %></h6>
+                <p><%= currentUser.email %></p>
+            </div>
+        </li>
+
+        <li>
+            <hr class="dropdown-divider">
+        </li>
+
+        <li>
+            <a class="dropdown-item profile-item" href="/profile">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item profile-item" href="/listings">
+                <i class="fa-regular fa-compass"></i>
+                <span>Explore Listings</span>
+            </a>
+        </li>
+
+        <li>
+            <hr class="dropdown-divider">
+        </li>
+
+        <li>
+            <a class="dropdown-item profile-item logout-item" href="/logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+
+    </ul>
+</li>
+
+<% } else { %>
+
+<li class="nav-item">
+    <a class="nav-link" href="/login">Login</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/signup">Sign up</a>
+</li>
+
+<% } %>
+
+
+      </div>
     </div>
   </div>
 </nav>

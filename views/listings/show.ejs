@@ -12,6 +12,7 @@
 
         <div class="listing-image">
             <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+            
         </div>
 
         <div class="listing-details">
@@ -52,6 +53,8 @@
 
             </div>
 
+            <% if(currentUser && currentUser._id.equals(listing.owner._id)) { %>
+
             <div class="action-buttons">
 
                 <a
@@ -82,40 +85,50 @@
                 </form>
 
             </div>
-
+            <% } %>
         </div>
 
     </div>
 
 
 
-    <!-- ================= REVIEWS ================= -->
+    
 
-    <div class="reviews-section">
+<!-- ================= REVIEWS ================= -->
 
-        <h3 class="review-heading">
+<div class="reviews-section">
 
-            <i class="fa-solid fa-comments"></i>
+    <h3 class="review-heading">
+        <i class="fa-solid fa-comments"></i>
+        Guest Reviews
+    </h3>
 
-            Guest Reviews
+    <% if (listing.reviews.length > 0) { %>
 
-        </h3>
+        <div class="review-list">
 
-        <% if(listing.reviews.length > 0){ %>
+            <% for (let review of listing.reviews) { %>
 
-            <div class="review-list">
+                <div class="review-card">
 
-                <% for(let review of listing.reviews){ %>
+                    <!-- Review Top -->
+                    <div class="review-top">
 
-                    <div class="review-card">
+                        <!-- Author + Stars -->
+                        <div class="review-user">
 
-                        <div class="review-top">
+                            <div class="review-author">
+                                <i class="fa-solid fa-circle-user"></i>
+                                <span>
+                                    <%= review.author.username %>
+                                </span>
+                            </div>
 
                             <div class="review-stars">
 
-                                <% for(let i=1;i<=5;i++){ %>
+                                <% for (let i = 1; i <= 5; i++) { %>
 
-                                    <% if(i<=review.rating){ %>
+                                    <% if (i <= review.rating) { %>
 
                                         <i class="fa-solid fa-star"></i>
 
@@ -129,57 +142,59 @@
 
                             </div>
 
-                            <form
-                                action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-                                method="POST"
-                                onsubmit="return confirm('Delete this review?')">
-
-                                <button
-                                    type="submit"
-                                    class="delete-review-btn">
-
-                                    <i class="fa-solid fa-trash"></i>
-
-                                </button>
-
-                            </form>
-
                         </div>
 
-                        <p class="review-text">
 
-                            <%= review.comment %>
+                        <!-- Delete Button -->
+                        <form
+                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                            method="POST"
+                            onsubmit="return confirm('Delete this review?')">
 
-                        </p>
+                            <button
+                                type="submit"
+                                class="delete-review-btn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </form>
 
                     </div>
 
-                <% } %>
 
-            </div>
+                    <!-- Review Comment -->
+                    <p class="review-text">
+                        <%= review.comment %>
+                    </p>
 
-        <% } else { %>
+                </div>
 
-            <div class="no-review">
+            <% } %>
 
-                <i class="fa-regular fa-face-smile"></i>
+        </div>
 
-                <p>
+    <% } else { %>
 
-                    No reviews yet. Be the first one to review this place!
+        <div class="no-review">
 
-                </p>
+            <i class="fa-regular fa-face-smile"></i>
 
-            </div>
+            <p>
+                No reviews yet. Be the first one to review this place!
+            </p>
 
-        <% } %>
+        </div>
 
-    </div>
+    <% } %>
+
+</div>
 
 
 
     <!-- ================= REVIEW FORM ================= -->
-
+<% if (currentUser) { %>
     <div class="review-form-card">
 
         <h3>
@@ -262,5 +277,6 @@
         </form>
 
     </div>
+<%}%>
 
 </div>

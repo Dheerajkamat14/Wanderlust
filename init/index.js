@@ -1,28 +1,44 @@
 const mongoose = require("mongoose");
-const Listing= require("../models/listing.js");
+const path = require("path");
+
+const Listing = require("../models/listing.js");
 const initData = require("./data.js");
 
-require("dotenv").config();
+require("dotenv").config({
+    path: path.join(__dirname, "../.env")
+});
+
 const Mongo_URL = process.env.MONGO_URL;
 
+console.log("Mongo URL:", Mongo_URL);
 
+async function main() {
 
-main()
-.then(()=>{
-    console.log("Database connection successfull");
-}).catch((err)=>{
-    console.log(err);
-})
+    await mongoose.connect(Mongo_URL);
 
-async function main(){
-   await  mongoose.connect(Mongo_URL);
+    console.log("Database connection successful");
 
+    await initDB();
+
+    await mongoose.connection.close();
+
+    console.log("Database connection closed");
 }
 
+const initDB = async () => {
 
-const initDB = async ()=>{
+    await Listing.deleteMany({});
+
+    initData.data = initData.data.map((obj) => ({
+        ...obj,
+        owner: "6a7b2c1a56291fb0cdbc53e9"
+    }));
+
     await Listing.insertMany(initData.data);
+
     console.log("Data was initialized");
 };
 
-initDB();
+main().catch((err) => {
+    console.log(err);
+});

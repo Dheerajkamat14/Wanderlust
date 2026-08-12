@@ -5,6 +5,7 @@ const Review =require("../models/reviews.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema,reviewSchema} = require("../schema.js");
+const{isLoggedIn,isOwner} = require("../middleware.js");
 
 
 // Listing Validation(Server-joi)
@@ -33,12 +34,13 @@ router.get("/",wrapAsync(async (req,res)=>{
 
 // new Route
 
-router.get("/new",wrapAsync(async (req,res)=>{
+router.get("/new",isLoggedIn,wrapAsync(async (req,res)=>{
     res.render("listings/new.ejs");
 }));
 
-router.post("/",validateListing,wrapAsync(async(req,res)=>{
+router.post("/",isLoggedIn,validateListing,wrapAsync(async(req,res)=>{
     const newListing = new Listing(req.body.listing);
+    newListing.owner=req.user._id;
     await newListing.save();
     req.flash("success","Successfully made a new listing");
     res.redirect("/listings");
@@ -49,7 +51,7 @@ router.post("/",validateListing,wrapAsync(async(req,res)=>{
 // show route
 router.get("/:id",wrapAsync(async(req,res)=>{
     let{id}=req.params;
-    const listing= await Listing.findById(id).populate("reviews");
+    const listing= await Listing.findById(id).populate({path:"reviews", populate:{path:"author"},}).populate("owner");
     if(!listing){
         req.flash("error","Cannot find that listing");
         return res.redirect("/listings");
@@ -58,7 +60,7 @@ router.get("/:id",wrapAsync(async(req,res)=>{
 }));
 
 // edit Route
-router.get("/:id/edit",wrapAsync(async (req,res)=>{
+router.get("/:id/edit",isLoggedIn,isOwner,wrapAsync(async (req,res)=>{
     let{id}=req.params;
     const listing= await Listing.findById(id);
     if(!listing){
@@ -72,7 +74,7 @@ router.get("/:id/edit",wrapAsync(async (req,res)=>{
 }));
 
 // Update Route
-router.put("/:id",validateListing,wrapAsync(async (req,res)=>{
+router.put("/:id",isLoggedIn,isOwner,validateListing,wrapAsync(async (req,res)=>{
     let{id}=req.params;
     await Listing.findByIdAndUpdate(id,{...req.body.listing},{runValidators:true});
     req.flash("success","Listing updated successfully");
@@ -81,7 +83,7 @@ router.put("/:id",validateListing,wrapAsync(async (req,res)=>{
 }));
 
 // delete Route
-router.delete("/:id",wrapAsync(async (req,res)=>{
+router.delete("/:id",isLoggedIn,isOwner,wrapAsync(async (req,res)=>{
     let{id}=req.params;
     await Listing.findByIdAndDelete(id);
     req.flash("success","Listing deleted successfully");

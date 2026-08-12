@@ -18,7 +18,12 @@ const reviewSchema = new schema({
     createdAt:{
         type:Date,
         default:Date.now(),
-    }
+    },
+    author:{
+        type:schema.Types.ObjectId,
+        ref:"User",
+        
+    },
 });
 
 
