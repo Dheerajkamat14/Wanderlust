@@ -1,4 +1,8 @@
 <% layout("/layouts/boilerplates.ejs") %>
+<script>
+    const mapToken = "<%=process.env.MAP_TOKEN%>";
+    const listing = <%- JSON.stringify(listing)%>;
+</script>
 
 <div class="show-page">
 
@@ -279,4 +283,45 @@
     </div>
 <%}%>
 
+<!-- ================= LOCATION MAP ================= -->
+
+<div class="location-map-section">
+
+    <div class="map-header">
+
+        <div class="map-heading-content">
+
+            <h3 class="map-title">
+                <i class="fa-solid fa-location-dot"></i>
+                Where you'll be
+            </h3>
+
+            <p class="map-subtitle">
+                Explore the location of this property
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="map-card">
+
+        <div id="map"></div>
+
+        <!-- Map privacy note -->
+
+        <div class="map-info">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>
+                Exact location is provided after booking
+            </span>
+
+        </div>
+
+    </div>
+
 </div>
+<script src="/js/map.js"></script>

@@ -3,7 +3,10 @@ const app = express();
 const mongoose = require("mongoose");
 const ejs =require("ejs");
 const path = require("path");
-require("dotenv").config();
+if(process.env.NODE_ENV !== "production") {
+    require("dotenv").config();
+}
+
 const Mongo_URL = process.env.MONGO_URL;
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");

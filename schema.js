@@ -10,7 +10,7 @@ module.exports.listingSchema = joi.object({
         price:joi.number().required().min(1),
         
         image: joi.object({
-            url: joi.string().allow("", null)
+            url: joi.string().uri().required(),
         }),
 
     }).required(),

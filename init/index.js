@@ -3,10 +3,11 @@ const path = require("path");
 
 const Listing = require("../models/listing.js");
 const initData = require("./data.js");
+if(process.env.NODE_ENV !== "production") { 
+    require("dotenv").config({
+         path: path.join(__dirname, "../.env")
+    });}
 
-require("dotenv").config({
-    path: path.join(__dirname, "../.env")
-});
 
 const Mongo_URL = process.env.MONGO_URL;
 
